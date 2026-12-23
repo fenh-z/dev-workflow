@@ -26,7 +26,7 @@ mkdir -p ~/.claude/skills/dev-workflow && cp -R dev-workflow/SKILL.md dev-workfl
 mkdir -p ~/.codex/skills/dev-workflow && cp -R dev-workflow/SKILL.md dev-workflow/templates dev-workflow/scripts ~/.codex/skills/dev-workflow/                         # Codex
 ```
 
-**怎么触发**：照常给 agent 提**具体需求**，末尾加一句「按 dev-workflow 走」即可进入流程；开发类关键词（修 bug/加功能/部署…）在多数 agent 下也会自动加载 skill，但别指望零提示全自动——**skill 管"怎么做"，需求本身仍要你提**。
+**怎么触发**：像平常一样把需求告诉 agent，顺手加一句「按 dev-workflow 走」就能进入流程；遇到修 bug / 加功能 / 部署这类开发任务，多数 agent 也会自动加载。它替你把关**"怎么做"**，而**"做什么"**依然由你来定。
 
 **只想装个客观门禁？** 不用整套流程，两条命令把脚本挂到任意仓库：
 

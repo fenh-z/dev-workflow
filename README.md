@@ -18,10 +18,15 @@
 ## 30 秒上手
 
 ```bash
-git clone https://github.com/fenh-z/dev-workflow.git && ./dev-workflow/install.sh all
+git clone https://github.com/fenh-z/dev-workflow.git
+
+# 一条命令装到你的 agent（选一个执行）
+mkdir -p ~/.config/opencode/skills/dev-workflow && cp -R dev-workflow/SKILL.md dev-workflow/templates dev-workflow/scripts ~/.config/opencode/skills/dev-workflow/   # OpenCode
+mkdir -p ~/.claude/skills/dev-workflow && cp -R dev-workflow/SKILL.md dev-workflow/templates dev-workflow/scripts ~/.claude/skills/dev-workflow/                        # Claude Code
+mkdir -p ~/.codex/skills/dev-workflow && cp -R dev-workflow/SKILL.md dev-workflow/templates dev-workflow/scripts ~/.codex/skills/dev-workflow/                         # Codex
 ```
 
-支持目标：`opencode` / `claude` / `codex` / `all` / `--dir <任意 skills 目录>`；`--force` 覆盖（旧版自动备份）、`--link` 开发链接模式。装完后在代码项目里说"修个 bug"即自动走流程。
+装完后在代码项目里说"修个 bug"即自动走流程。
 
 **只想治"假绿 + 泄密"？** 不用整套流程，两条命令把门禁脚本挂到任意仓库：
 
@@ -57,7 +62,6 @@ dev-workflow/
 │   └── check-workflow.sh     # 客观门禁（可独立使用，见上文）
 ├── examples/
 │   └── PROJECT_STATUS.md     # 脱敏真实样例（3 个任务的完整写法）
-├── install.sh                # 一键安装到各 coding agent
 ├── LICENSE                   # MIT
 └── README.md
 ```

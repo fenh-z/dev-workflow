@@ -26,9 +26,9 @@ mkdir -p ~/.claude/skills/dev-workflow && cp -R dev-workflow/SKILL.md dev-workfl
 mkdir -p ~/.codex/skills/dev-workflow && cp -R dev-workflow/SKILL.md dev-workflow/templates dev-workflow/scripts ~/.codex/skills/dev-workflow/                         # Codex
 ```
 
-装完后在代码项目里说"修个 bug"即自动走流程。
+**怎么触发**：照常给 agent 提**具体需求**，末尾加一句「按 dev-workflow 走」即可进入流程；开发类关键词（修 bug/加功能/部署…）在多数 agent 下也会自动加载 skill，但别指望零提示全自动——**skill 管"怎么做"，需求本身仍要你提**。
 
-**只想治"假绿 + 泄密"？** 不用整套流程，两条命令把门禁脚本挂到任意仓库：
+**只想装个客观门禁？** 不用整套流程，两条命令把脚本挂到任意仓库：
 
 ```bash
 ln -s /path/to/dev-workflow/scripts/check-workflow.sh .git/hooks/pre-commit
@@ -37,6 +37,8 @@ ln -s /path/to/dev-workflow/scripts/check-workflow.sh .git/hooks/commit-msg
 
 - 🚫 **阻断**：暂存含密钥/Token/私钥；
 - ⚠️ **警告**：改代码但 `PROJECT_STATUS.md` 未同步、越界文件（白名单自动解析）、commit 缺 `#T<n>`。
+
+边界要说清：脚本只能查**客观可查**的（泄密、越界、清单同步、任务号）；**"假绿"它查不出来**——脚本不知道测试是否真跑过。防谎报靠 SKILL.md 的提示词约束（贴真实输出、禁删断言），而那需要 skill 在会话中生效 + 人工核对证据，脚本只是兜底提醒。
 
 ## 它是怎么工作的（5 步闭环）
 

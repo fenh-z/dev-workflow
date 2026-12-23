@@ -61,7 +61,10 @@ install_to() {
       echo "[跳过] $dest 已存在（加 --force 覆盖，旧版自动备份）"
       return 0
     fi
-    local bak="$dest.bak.$(date +%Y%m%d%H%M%S)"
+    # 备份放到 skills 根目录之外——skills 加载器会把根目录下所有子目录当 skill 扫描
+    local bak_root="$(dirname "$root")/${SKILL_NAME}-backups"
+    local bak="$bak_root/$SKILL_NAME.$(date +%Y%m%d%H%M%S)"
+    mkdir -p "$bak_root"
     mv "$dest" "$bak"
     echo "[备份] 旧版本 → $bak"
   fi

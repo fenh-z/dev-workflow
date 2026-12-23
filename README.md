@@ -95,8 +95,19 @@ Spec: docs/specs/xxx.md
 ## 升级 / 卸载
 
 ```bash
-./install.sh opencode --force        # 升级（旧版自动备份到 skills 目录之外）
-rm -rf ~/.config/opencode/skills/dev-workflow   # 卸载
+# 升级（旧版自动备份到 skills 目录之外的 dev-workflow-backups/）
+./install.sh all --force          # 全部目标
+./install.sh opencode --force     # 或指定：opencode / claude / codex
+./install.sh claude --force
+./install.sh codex --force
+```
+
+```bash
+# 卸载（按安装目标删对应目录）
+rm -rf ~/.config/opencode/skills/dev-workflow   # opencode
+rm -rf ~/.claude/skills/dev-workflow            # claude
+rm -rf ~/.codex/skills/dev-workflow             # codex
+# 自定义目录安装的：rm -rf <你的 skills 目录>/dev-workflow
 ```
 
 ## FAQ

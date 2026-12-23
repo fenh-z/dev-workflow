@@ -92,24 +92,6 @@ Spec: docs/specs/xxx.md
 - **开发态完成** = 不越界 + 编译/定向测试全绿（附真实输出）+ 验收实测过 + 清单已勾 + 按规则决策沉淀 + 无遗留未告知缺陷
 - **上线态完成** = 开发态完成 + 全套测试全绿 + 用户确认后 commit/push/deploy + 线上回读核验 + 清单补记
 
-## 升级 / 卸载
-
-```bash
-# 升级（旧版自动备份到 skills 目录之外的 dev-workflow-backups/）
-./install.sh all --force          # 全部目标
-./install.sh opencode --force     # 或指定：opencode / claude / codex
-./install.sh claude --force
-./install.sh codex --force
-```
-
-```bash
-# 卸载（按安装目标删对应目录）
-rm -rf ~/.config/opencode/skills/dev-workflow   # opencode
-rm -rf ~/.claude/skills/dev-workflow            # claude
-rm -rf ~/.codex/skills/dev-workflow             # codex
-# 自定义目录安装的：rm -rf <你的 skills 目录>/dev-workflow
-```
-
 ## FAQ
 
 **为什么 S 级禁止另开文档？** 进度文档泛滥是可追溯性的天敌。清单一行 + 同行验证证据 = 最小必要记录；Spec/ADR 是产物不是进度，仅 L 级按需导出。
